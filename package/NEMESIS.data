@@ -1,0 +1,28 @@
+[nemesis]
+version=1.2
+id=quick.seats-overlay
+name=Quick Seats Overlay
+type=application,service
+package-version=1.0.0
+favicon=icon.png
+short-desc="One seat button that floats over CarPlay and every screen"
+detailed-desc="Heated seats and wheel without leaving your map. One small button floats over CarPlay and the car's own screens. Tap for the popup, or hold for your favourite. Put it anywhere. Hides for the reverse camera. Made for the Elantra Hybrid."
+changelog=First version
+os="CN7HEV*.CAN.*"
+models="cn7hev*"
+depends=""
+preuninstall=scripts/preun.sh
+postuninstall=scripts/postun.sh
+
+[app.0]
+kind=apk
+path=app/QuickSeats.apk
+package=io.github.billyblur.quickseats
+component=io.github.billyblur.quickseats/.MainActivity
+
+[service.0]
+name=start
+kind=sh
+path=svc/start.sh
+uid=root
+mode=background

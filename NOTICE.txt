@@ -1,0 +1,4 @@
+Quick Seats Overlay by billyblur.
+
+Which numbers the car uses for the seats' levels, cooling included, was first shown by Auto Seat and Cold-start Heat
+(Gregory Taylor, Josh Waldmire). No code of theirs is in here. Thank you for sharing it.
