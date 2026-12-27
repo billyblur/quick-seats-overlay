@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the package and a ready USB folder into dist/. See README.md for what it needs.
+# Builds the package and a ready USB folder into dist/. See BUILDING.md for what it needs.
 set -e
 cd "$(dirname "$0")"
 : "${ANDROID_JAR:?the path of android-30/android.jar}" "${D8_JAR:?the path of d8.jar}"

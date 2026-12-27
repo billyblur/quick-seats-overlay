@@ -6,7 +6,7 @@
 
 Turning on your seat shouldn't mean leaving your map. Tap the button, tap your seat, keep driving.
 
-It's free and installs through [NEMESIS](https://github.com/xwtk/hmg_nemesis).
+It's free and installs from a USB stick through [NEMESIS](https://github.com/xwtk/hmg_nemesis).
 
 ![The popup over CarPlay](docs/1-overlay.png)
 
@@ -36,59 +36,53 @@ Five looks, and ten themes that work on all of them:
 
 There's a switch for right-hand drive too.
 
-## Which cars
+## Compatibility
 
-| Car | State |
+| Car | |
 |---|---|
-| Elantra Hybrid 2025, Canada (`CN7HEVPE.CAN`, software 260903) | Made for and tested on this one |
-| Other Gen5W cars | Not tested yet. NEMESIS doesn't show them as compatible for now |
+| 2025 Elantra Hybrid, Canada | ✅ Tested. It's my own car |
+| Other Elantra Hybrids with the Gen5W screen | Should work. Not confirmed yet |
+| Other cars with the Gen5W screen | Want yours next? Open an [issue](../../issues) with your car and year |
 
-It has code for cooled seats, heated rear seats and seats with two levels, but nobody has tried those in a real car yet. If your car has them and you'd like to help, please open an issue.
+Cooled seats, heated rear seats and seats with two levels are already built in. My car doesn't have them, so if yours does, I'd love to hear how it goes.
 
 ## Install
 
-You need NEMESIS on the head unit (made with 1.18.0).
+You need [NEMESIS](https://github.com/xwtk/hmg_nemesis) on your car.
 
 1. Download `quick.seats-overlay-USB.zip` from [Releases](../../releases).
-2. Unzip it onto a FAT32 USB stick, so `NEMESIS.data` is at the top.
+2. Unzip it onto a USB stick (FAT32).
 3. With the car on and in Park, plug it in and confirm.
 4. The button shows up after a few seconds. Open **Quick Seats** to change how it looks.
 
-## What it does to your car
+**To uninstall,** use NEMESIS Manager like for any other package. Updates keep your settings.
 
-- It sets the seats and the wheel heater through the head unit's own services, the same ones its own screens use.
-- It reads their levels, and whether a camera is showing.
-- It doesn't write to `/system` and uses no LivePatch.
-- A short script starts it as root when the screen comes on, and then ends. The app itself runs as a normal app.
-- It has no internet permission. Nothing leaves the car.
+## Good to know
 
-Set it up while parked, and keep your eyes on the road.
+- **It works like the car's own seat buttons.** It uses the same controls as the car's own screen, and nothing turns on unless you tap it.
+- **Nothing leaves your car.** The app has no internet access.
 
-## Something doesn't work?
+## How it works
 
-Open the app, tap the version number at the top right, and put a photo of that page in an [issue](../../issues).
+It asks the car's own services which seats you have and what level they're on, and sends your taps the same way. NEMESIS starts it with a short script that runs with root access, and after that it's a normal app. It doesn't change any of the car's own files.
 
-## Remove
+Want to build it yourself? See [BUILDING.md](BUILDING.md).
 
-Uninstall it in NEMESIS Manager. That deletes its settings too. Updates keep them.
+## Something not right?
 
-## Build
+Open the app, tap the version number at the top right, and put a photo of that page in an [issue](../../issues). It shows me what your car answers, so I can fix it.
 
-You need JDK 17, the Android SDK (platform 30, `aapt`, `zipalign`) and [D8](https://developer.android.com/tools/d8).
+## Credits
 
-```sh
-ANDROID_JAR=/path/to/android-30/android.jar D8_JAR=/path/to/d8.jar ./build.sh
-```
+- [NEMESIS](https://github.com/xwtk/hmg_nemesis) by xwtk, which makes all of this possible
+- Auto Seat and Cold-start Heat, for showing which numbers the car uses for the seats (see [NOTICE.txt](NOTICE.txt))
 
-Without `KEYSTORE`, `KEY_ALIAS` and `KEY_PASS` it signs with a throwaway key.
-
-## Thanks
-
-- [xwtk](https://github.com/xwtk) for NEMESIS.
-- Auto Seat and Cold-start Heat, for showing which numbers the car uses for the seats (see [NOTICE.txt](NOTICE.txt)).
-
-Built by [billyblur](https://github.com/billyblur) with Claude. Not affiliated with Hyundai or Apple. You use it at your own risk.
-
-[MIT licence](LICENSE)
+Built by [billyblur](https://github.com/billyblur) with Claude.
 
 *Pictures show the real app. The CarPlay, radio and map screens behind the button are drawings.*
+
+## Disclaimer
+
+Quick Seats Overlay is a personal project and isn't affiliated with Hyundai or Apple. Changing your car's head unit is at your own risk. Set things up while parked.
+
+[MIT licence](LICENSE)
